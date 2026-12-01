@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Slide document, layout engine, command/undo log, rendering adapter. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Represent slides as stable ordered objects; implement text/image placeholders and deterministic transforms, command-based undo/redo and export fixture.
+
+### Executable acceptance workload
+Create 3 slides, rearrange, undo, redo, save/reload and compare canonical model; reject missing assets and invalid dimensions.
+
+### Formal obligations
+Round-trip equivalence, undo/redo inverse for supported edits, valid object ordering. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Render time, edit latency and document memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
